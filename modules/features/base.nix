@@ -70,12 +70,12 @@
     };
 
     nix.settings = {
-      cores = 1;
+      cores = 2;
       experimental-features = [
         "flakes"
         "nix-command"
       ];
-      max-jobs = 1;
+      max-jobs = 2;
     };
 
     nixpkgs.config.allowUnfree = true;
