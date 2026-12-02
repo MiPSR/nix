@@ -202,11 +202,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795369966,
-        "narHash": "sha256-2B7mPog6MIryTkSmZpb9NaHU1/1+BIhxNL9Np4Sy+ZI=",
+        "lastModified": 1796192986,
+        "narHash": "sha256-eTk+zol0UqRzMvORW44XnJbZa18CkNEaUVjGB8+SuXs=",
         "owner": "MiPSR",
         "repo": "super-simple-wlr-randr-gui",
-        "rev": "a3d06b261adc3eae92fab7ea22f6a3e26e330246",
+        "rev": "973c66a4087bf658e7f9b4c9bcc72c8980928361",
         "type": "github"
       },
       "original": {
