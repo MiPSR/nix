@@ -72,7 +72,7 @@
             "Mod+Return" = "spawn alacritty";
             "Mod+Right" = "window-focus-right";
             "Mod+Shift+C" = "window-close";
-            "Mod+Shift+F" = "spawn dolphin";
+            "Mod+Shift+F" = "spawn pcmanfm-qt";
             "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
             "Mod+V" = "window-toggle-floating";
             "Mod+WheelDown" = "window-focus-right";
@@ -107,19 +107,18 @@
         bibata-cursors
         brightnessctl
         libnotify
-        kdePackages.ark
         kdePackages.breeze
-        kdePackages.dolphin
-        kdePackages.dolphin-plugins
-        kdePackages.ffmpegthumbs
         kdePackages.filelight
-        kdePackages.gwenview
         kdePackages.kate
         kdePackages.kdialog
         kdePackages.okular
-        kdePackages.xdg-desktop-portal-kde
+        ffmpegthumbnailer
         grim
+        lxqt.lxqt-archiver
+        mpc-qt
         noctalia
+        pcmanfm-qt
+        qview
         slurp
         wl-clipboard
         wl-gammactl
@@ -135,7 +134,5 @@
       displayManager.noctalia-greeter.enable = true;
       xserver.enable = false;
     };
-
-    xdg.portal.extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
   };
 }

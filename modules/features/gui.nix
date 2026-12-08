@@ -18,7 +18,6 @@
       opencode-desktop
       prismlauncher
       pwvucontrol
-      qtscrcpy
       signal-desktop
       stoat-desktop
       thunderbird-esr
