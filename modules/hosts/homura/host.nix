@@ -59,7 +59,7 @@
               id = "homura-wan";
               uuid = "1a2b3c4d-0000-4000-8000-000000000004";
               type = "ethernet";
-              interface-name = "enp3s0";
+              interface-name = "enp1s0";
               autoconnect = true;
             };
             ipv4.method = "auto";

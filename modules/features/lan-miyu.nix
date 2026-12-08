@@ -184,7 +184,7 @@
 
     networking.nat = {
       enable = true;
-      externalInterface = "enp3s0";
+      externalInterface = "enp1s0";
       internalIPs = [
         "192.168.144.0/24"
         "192.168.244.0/24"

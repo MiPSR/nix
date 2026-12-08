@@ -8,7 +8,6 @@
           id = "miyu-ap";
           uuid = "1a2b3c4d-0000-4000-8000-000000000012";
           type = "wifi";
-          interface-name = "wlp0s20f0u6";
           master = "1a2b3c4d-0000-4000-8000-000000000002";
           autoconnect = true;
         };
@@ -20,6 +19,7 @@
           ssid = "미유";
           band = "bg";
           channel = 6;
+          mac-address = "98:ba:5f:3c:84:a1";
         };
         wifi-security = {
           key-mgmt = "sae";
@@ -142,16 +142,26 @@
       iifname "bridge_wifi_100" counter drop comment "no host access from wifi"
     '';
 
+    services.udev.extraRules = ''
+      ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="98:ba:5f:3c:84:a1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="wifi-bridge-four-address.service"
+    '';
+
     systemd.services.wifi-bridge-four-address = {
       description = "Enable four-address mode on the WiFi access point";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "sys-subsystem-net-devices-wlp0s20f0u6.device" ];
-      wants = [ "sys-subsystem-net-devices-wlp0s20f0u6.device" ];
-      bindsTo = [ "sys-subsystem-net-devices-wlp0s20f0u6.device" ];
+      after = [ "systemd-udevd.service" ];
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
-        ExecStart = "-${pkgs.iw}/bin/iw dev wlp0s20f0u6 set 4addr on";
+        ExecStart = pkgs.writeShellScript "wifi-bridge-four-address" ''
+          for path in /sys/class/net/*; do
+            mac="$(cat "$path/permaddr" 2>/dev/null || cat "$path/address" 2>/dev/null)" || continue
+            if [ "$mac" = "98:ba:5f:3c:84:a1" ]; then
+              exec ${pkgs.iw}/bin/iw dev "$(basename "$path")" set 4addr on
+            fi
+          done
+          echo "WiFi interface with MAC 98:ba:5f:3c:84:a1 not found" >&2
+          exit 1
+        '';
       };
     };
 
@@ -159,12 +169,10 @@
       after = [
         "NetworkManager-ensure-profiles.service"
         "network-online.target"
-        "sys-subsystem-net-devices-wlp0s20f0u6.device"
       ];
       wants = [
         "NetworkManager-ensure-profiles.service"
         "network-online.target"
-        "sys-subsystem-net-devices-wlp0s20f0u6.device"
       ];
       startLimitBurst = 3;
       startLimitIntervalSec = 60;

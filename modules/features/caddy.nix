@@ -84,7 +84,7 @@
                   <dt>DHCP server</dt><dd><code>192.168.100.100</code></dd>
                   <dt>Pool</dt><dd><code>192.168.100.1 - 192.168.100.99</code></dd>
                   <dt>DNS</dt><dd><code>192.168.244.100</code> (blocky, dns.sb DoT/DoH)</dd>
-                  <dt>Radio</dt><dd><code>wlp0s20f0u6</code>, 2.4 GHz, channel 6</dd>
+                  <dt>Radio</dt><dd><code>98:ba:5f:3c:84:a1</code>, 2.4 GHz, channel 6</dd>
                   <dt>Security</dt><dd>WPA3-Personal (SAE), CCMP, PMF required</dd>
                 </dl>
               </section>
