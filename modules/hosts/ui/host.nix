@@ -1,7 +1,7 @@
 { self, inputs, ... }: {
   flake.nixosConfigurations.ui = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      { networking.hostName = "ui"; system.stateVersion = "26.05"; }
+      { networking.hostName = "ui"; system.stateVersion = "26.11"; }
       self.nixosModules.feature-amdgpu
       self.nixosModules.feature-retro
       self.nixosModules.feature-ssd
