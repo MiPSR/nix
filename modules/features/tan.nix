@@ -29,6 +29,9 @@
           pairwise = "ccmp;";
           group = "ccmp;";
         };
+        "802-1x" = {
+          auth-timeout = 90;
+        };
         ipv4.method = "disabled";
         ipv6.method = "disabled";
       };
