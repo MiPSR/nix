@@ -16,7 +16,14 @@
   in {
     imports = [ inputs.roxysu.nixosModules.default ];
 
-    programs.roxysu.enable = true;
+    programs.roxysu = {
+      enable = true;
+      # roxysu probes electron_42..60 and trips over removed aliases in newer
+      # nixpkgs; pin it to the current electron instead.
+      package = inputs.roxysu.packages.x86_64-linux.default.override {
+        electron = pkgs.electron;
+      };
+    };
 
     programs.nix-ld = {
       enable = true;
