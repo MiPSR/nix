@@ -1,5 +1,5 @@
 { ... }: {
-  flake.nixosModules.feature-wifi-miyu-mini = { pkgs, ... }: {
+  flake.nixosModules.feature-ume = { pkgs, ... }: {
     networking.networkmanager.ensureProfiles = {
       environmentFiles = [ "/var/secrets/wifi-ume.env" ];
 

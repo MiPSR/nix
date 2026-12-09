@@ -211,8 +211,9 @@
       self.nixosModules.feature-lan-36
       self.nixosModules.feature-minecraft-server
       self.nixosModules.feature-super-simple-booru-bot
+      self.nixosModules.feature-tan
+      self.nixosModules.feature-ume
       self.nixosModules.feature-vaultwarden
-      self.nixosModules.feature-wifi-miyu-mini
       self.nixosModules.feature-wireguard
     ];
   };

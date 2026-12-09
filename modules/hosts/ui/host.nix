@@ -3,6 +3,7 @@
     modules = [
       { networking.hostName = "ui"; system.stateVersion = "26.11"; }
       self.nixosModules.feature-amdgpu
+      self.nixosModules.feature-komaro
       self.nixosModules.feature-retro
       self.nixosModules.feature-ssd
       self.nixosModules.feature-steam

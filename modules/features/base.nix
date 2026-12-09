@@ -1,5 +1,7 @@
 { ... }: {
   flake.nixosModules.feature-base = { pkgs, ... }: {
+    hardware.wirelessRegulatoryDatabase = true;
+
     boot = {
       consoleLogLevel = 3;
 
@@ -11,6 +13,7 @@
 
       kernelParams = [
         "boot.shell_on_fail"
+        "cfg80211.ieee80211_regdom=FR"
         "intremap=on"
         "quiet"
         "rd.systemd.show_status=auto"
