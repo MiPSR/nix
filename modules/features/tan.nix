@@ -18,7 +18,7 @@
           mode = "ap";
           ssid = "尾鳥綻";
           band = "a";
-          channel = 52;
+          channel = 36;
           channel-width = 80;
           mac-address = "9c:c9:eb:0b:7e:2e";
         };
@@ -28,9 +28,6 @@
           proto = "rsn;";
           pairwise = "ccmp;";
           group = "ccmp;";
-        };
-        "802-1x" = {
-          auth-timeout = 90;
         };
         ipv4.method = "disabled";
         ipv6.method = "disabled";

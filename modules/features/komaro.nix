@@ -14,7 +14,7 @@
           mode = "ap";
           ssid = "陸奥こまろ";
           band = "a";
-          channel = 36;
+          channel = 149;
           channel-width = 80;
           mac-address = "9c:c7:d3:98:3b:23";
         };
