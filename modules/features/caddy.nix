@@ -4,8 +4,8 @@
       autoStart = true;
       restartIfChanged = true;
       privateNetwork = true;
-      hostBridge = "bridge_services";
-      localAddress = "192.168.244.101/24";
+      hostBridge = "bridge_18";
+      localAddress = "192.168.18.101/24";
 
       config =
         { pkgs, ... }:
@@ -114,12 +114,27 @@
         {
           system.stateVersion = "26.05";
 
-          networking.enableIPv6 = false;
+          networking.enableIPv6 = true;
+          networking.interfaces.eth0.ipv6.addresses = [
+            {
+              address = "fd00:dead:cafe:0018::101";
+              prefixLength = 64;
+            }
+          ];
+          networking.defaultGateway6 = {
+            address = "fd00:dead:cafe:0018::254";
+            interface = "eth0";
+          };
 
           nix.enable = false;
 
-          networking.defaultGateway = "192.168.244.254";
-          networking.nameservers = [ "192.168.244.100" ];
+          networking.defaultGateway = "192.168.18.254";
+          networking.nameservers = [
+            "185.222.222.222"
+            "45.11.45.11"
+            "2a09::"
+            "2a11::"
+          ];
 
           networking.firewall.allowedTCPPorts = [
             80
@@ -139,7 +154,7 @@
               }
 
               vault.cunny.fr {
-                reverse_proxy 192.168.244.120:8000
+                reverse_proxy 192.168.18.120:8000
               }
             '';
           };
@@ -148,12 +163,8 @@
 
     networking.nat.forwardPorts = [
       {
-        sourcePort = 80;
-        destination = "192.168.244.101:80";
-      }
-      {
         sourcePort = 443;
-        destination = "192.168.244.101:443";
+        destination = "192.168.18.101:443";
       }
     ];
 

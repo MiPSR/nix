@@ -4,8 +4,8 @@
       autoStart = true;
       restartIfChanged = true;
       privateNetwork = true;
-      hostBridge = "bridge_services";
-      localAddress = "192.168.244.120/24";
+      hostBridge = "bridge_18";
+      localAddress = "192.168.18.120/24";
 
       bindMounts."/var/lib/vaultwarden" = {
         hostPath = "/var/lib/vaultwarden";
@@ -25,12 +25,27 @@
         {
           system.stateVersion = "26.05";
 
-          networking.enableIPv6 = false;
+          networking.enableIPv6 = true;
+          networking.interfaces.eth0.ipv6.addresses = [
+            {
+              address = "fd00:dead:cafe:0018::120";
+              prefixLength = 64;
+            }
+          ];
+          networking.defaultGateway6 = {
+            address = "fd00:dead:cafe:0018::254";
+            interface = "eth0";
+          };
 
           nix.enable = false;
 
-          networking.defaultGateway = "192.168.244.254";
-          networking.nameservers = [ "192.168.244.100" ];
+          networking.defaultGateway = "192.168.18.254";
+          networking.nameservers = [
+            "185.222.222.222"
+            "45.11.45.11"
+            "2a09::"
+            "2a11::"
+          ];
 
           networking.firewall.allowedTCPPorts = [
             8000

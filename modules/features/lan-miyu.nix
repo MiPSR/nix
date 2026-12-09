@@ -5,13 +5,13 @@
         id = "lan-port";
         uuid = "1a2b3c4d-0000-4000-8000-000000000011";
         type = "ethernet";
-        interface-name = "enp2s0";
         master = "1a2b3c4d-0000-4000-8000-000000000001";
         autoconnect = true;
       };
       bridge-port = {
         path-cost = 100;
       };
+      ethernet.mac-address = "18:66:da:3e:0c:18";
       ipv4.method = "disabled";
       ipv6.method = "disabled";
     };
@@ -20,7 +20,7 @@
       autoStart = true;
       restartIfChanged = true;
       privateNetwork = true;
-      hostBridge = "bridge_lan_144";
+      hostBridge = "bridge_144";
       localAddress = "192.168.144.100/24";
 
       config = { ... }: {
@@ -30,7 +30,10 @@
         nix.enable = false;
 
         networking.defaultGateway = "192.168.144.254";
-        networking.nameservers = [ "192.168.244.100" ];
+        networking.nameservers = [
+          "185.222.222.222"
+          "45.11.45.11"
+        ];
 
         networking.firewall.allowedUDPPorts = [ 67 ];
 
@@ -63,7 +66,7 @@
                   }
                   {
                     name = "domain-name-servers";
-                    data = "192.168.244.100";
+                    data = "192.168.18.100";
                   }
                   {
                     name = "domain-name";
@@ -89,19 +92,32 @@
       autoStart = true;
       restartIfChanged = true;
       privateNetwork = true;
-      hostBridge = "bridge_services";
-      localAddress = "192.168.244.100/24";
+      hostBridge = "bridge_18";
+      localAddress = "192.168.18.100/24";
 
       config = { ... }: {
         system.stateVersion = "26.05";
 
-        networking.enableIPv6 = false;
+        networking.enableIPv6 = true;
+        networking.interfaces.eth0.ipv6.addresses = [
+          {
+            address = "fd00:dead:cafe:0018::100";
+            prefixLength = 64;
+          }
+        ];
+        networking.defaultGateway6 = {
+          address = "fd00:dead:cafe:0018::254";
+          interface = "eth0";
+        };
 
         nix.enable = false;
 
-        networking.defaultGateway = "192.168.244.254";
+        networking.defaultGateway = "192.168.18.254";
         networking.nameservers = [
-          "192.168.244.100"
+          "185.222.222.222"
+          "45.11.45.11"
+          "2a09::"
+          "2a11::"
         ];
 
         networking.firewall.allowedTCPPorts = [
@@ -114,8 +130,8 @@
           enable = true;
 
           settings = {
-            ports.dns = "192.168.244.100:53";
-            ports.http = "192.168.244.100:4000";
+            ports.dns = "192.168.18.100:53";
+            ports.http = "192.168.18.100:4000";
 
             upstreams = {
               groups.default = [
@@ -173,8 +189,8 @@
               rate = 20;
             };
 
-            customDNS.mapping."info.lan" = "192.168.244.101";
-            customDNS.mapping."illegal.lan" = "192.168.244.101";
+            customDNS.mapping."info.lan" = "192.168.18.101";
+            customDNS.mapping."illegal.lan" = "192.168.18.101";
 
             customDNS.mapping."mabbox.bytel.fr" = "192.168.1.254";
           };
@@ -184,38 +200,41 @@
 
     networking.nat = {
       enable = true;
+      enableIPv6 = true;
       externalInterface = "enp1s0";
       internalIPs = [
         "192.168.144.0/24"
-        "192.168.244.0/24"
+        "192.168.18.0/24"
+      ];
+      internalIPv6s = [
+        "fd00:dead:cafe::/48"
       ];
       internalInterfaces = [
-        "bridge_lan_144"
-        "bridge_services"
+        "bridge_144"
+        "bridge_18"
       ];
       forwardPorts = [
         {
           sourcePort = 25565;
-          destination = "192.168.244.110:25565";
+          destination = "192.168.18.110:25565";
         }
         {
           sourcePort = 25565;
-          destination = "192.168.244.110:25565";
+          destination = "192.168.18.110:25565";
           proto = "udp";
         }
       ];
     };
 
     networking.firewall.extraForwardRules = ''
-      ip saddr 192.168.144.0/24 ip daddr 192.168.244.0/24 accept
-      ip saddr 192.168.244.0/24 ip daddr 192.168.144.0/24 accept
+      ip saddr 192.168.144.0/24 ip daddr 192.168.18.0/24 accept
     '';
 
-    networking.firewall.interfaces.bridge_lan_144 = {
+    networking.firewall.interfaces.bridge_144 = {
       allowedTCPPorts = [ 22 ];
     };
 
-    networking.firewall.interfaces.bridge_services = {
+    networking.firewall.interfaces.bridge_18 = {
       allowedTCPPorts = [
         53
         80
@@ -226,6 +245,7 @@
       allowedUDPPorts = [
         53
         25565
+        51820
       ];
     };
 

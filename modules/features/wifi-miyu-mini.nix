@@ -1,11 +1,11 @@
 { ... }: {
   flake.nixosModules.feature-wifi-miyu-mini = { pkgs, ... }: {
     networking.networkmanager.ensureProfiles = {
-      environmentFiles = [ "/var/secrets/wifi-miyu.env" ];
+      environmentFiles = [ "/var/secrets/wifi-ume.env" ];
 
-      profiles.miyu-ap = {
+      profiles.ume-ap = {
         connection = {
-          id = "miyu-ap";
+          id = "ume-ap";
           uuid = "1a2b3c4d-0000-4000-8000-000000000012";
           type = "wifi";
           master = "1a2b3c4d-0000-4000-8000-000000000002";
@@ -16,14 +16,14 @@
         };
         wifi = {
           mode = "ap";
-          ssid = "미유";
+          ssid = "水之江梅";
           band = "bg";
           channel = 6;
           mac-address = "98:ba:5f:3c:84:a1";
         };
         wifi-security = {
           key-mgmt = "sae";
-          psk = "$MIYU_PSK";
+          psk = "$UME_PSK";
           proto = "rsn;";
           pairwise = "ccmp;";
           group = "ccmp;";
@@ -37,8 +37,8 @@
       autoStart = true;
       restartIfChanged = true;
       privateNetwork = true;
-      hostBridge = "bridge_wifi_100";
-      localAddress = "192.168.100.100/24";
+      hostBridge = "bridge_72";
+      localAddress = "192.168.72.100/24";
 
       config = { ... }: {
         system.stateVersion = "26.05";
@@ -46,9 +46,10 @@
         networking.enableIPv6 = false;
         nix.enable = false;
 
-        networking.defaultGateway = "192.168.100.254";
+        networking.defaultGateway = "192.168.72.254";
         networking.nameservers = [
-          "192.168.244.100"
+          "185.222.222.222"
+          "45.11.45.11"
         ];
 
         networking.firewall.allowedUDPPorts = [ 67 ];
@@ -68,21 +69,21 @@
             subnet4 = [
               {
                 id = 1;
-                subnet = "192.168.100.0/24";
+                subnet = "192.168.72.0/24";
                 interface = "eth0";
                 pools = [
                   {
-                    pool = "192.168.100.1 - 192.168.100.99";
+                    pool = "192.168.72.1 - 192.168.72.99";
                   }
                 ];
                 option-data = [
                   {
                     name = "routers";
-                    data = "192.168.100.254";
+                    data = "192.168.72.254";
                   }
                   {
                     name = "domain-name-servers";
-                    data = "192.168.244.100";
+                    data = "185.222.222.222, 45.11.45.11";
                   }
                   {
                     name = "domain-name";
@@ -90,7 +91,7 @@
                   }
                   {
                     name = "broadcast-address";
-                    data = "192.168.100.255";
+                    data = "192.168.72.255";
                   }
                   {
                     name = "subnet-mask";
@@ -107,30 +108,23 @@
     networking.nat = {
       enable = true;
       internalIPs = [
-        "192.168.100.0/24"
+        "192.168.72.0/24"
       ];
       internalInterfaces = [
-        "bridge_wifi_100"
+        "bridge_72"
       ];
     };
 
-    networking.firewall.extraForwardRules = ''
-      ip saddr 192.168.100.0/24 ip daddr 192.168.244.101 tcp dport 80 accept
-
-      ip saddr 192.168.100.0/24 ip daddr 192.168.244.100 udp dport 53 accept
-      ip saddr 192.168.100.0/24 ip daddr 192.168.244.100 tcp dport 53 accept
-      ip saddr 192.168.100.0/24 ip daddr 192.168.244.100 tcp dport 4000 accept
-    '';
-
-    networking.nftables.tables.wifi-miyu-containment = {
+    networking.nftables.tables.wifi-ume-containment = {
       family = "inet";
       content = ''
         chain forward {
           type filter hook forward priority -10; policy accept;
 
-          ip saddr 192.168.100.0/24 ip daddr {
+          ip saddr 192.168.72.0/24 ip daddr {
             10.0.0.0/8,
             172.16.0.0/12,
+            192.168.18.0/24,
             192.168.144.0/24
           } reject
         }
@@ -138,8 +132,8 @@
     };
 
     networking.firewall.extraInputRules = ''
-      iifname "bridge_wifi_100" ct state established,related accept
-      iifname "bridge_wifi_100" counter drop comment "no host access from wifi"
+      iifname "bridge_72" ct state established,related accept
+      iifname "bridge_72" counter drop comment "no host access from wifi"
     '';
 
     services.udev.extraRules = ''
