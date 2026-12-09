@@ -19,7 +19,7 @@
           ssid = "尾鳥綻";
           band = "a";
           channel = 36;
-          channel-width = 80;
+          channel-width = 40;
           mac-address = "9c:c9:eb:0b:7e:2e";
         };
         wifi-security = {
