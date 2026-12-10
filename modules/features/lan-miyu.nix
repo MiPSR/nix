@@ -234,6 +234,7 @@
     networking.firewall.interfaces.bridge_18 = {
       allowedTCPPorts = [
         53
+        80
         443
         4000
         25565
