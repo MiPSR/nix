@@ -71,6 +71,14 @@
       '';
     };
 
+    networking.nat.forwardPorts = [
+      {
+        sourcePort = 51820;
+        destination = "192.168.18.130:51820";
+        proto = "udp";
+      }
+    ];
+
     networking.nat.internalIPs = [
       "192.168.67.0/24"
     ];
