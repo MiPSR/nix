@@ -133,6 +133,7 @@
         "roxysu": "roxysu",
         "super-simple-booru-bot": "super-simple-booru-bot",
         "super-simple-defaults": "super-simple-defaults",
+        "super-simple-file-manager": "super-simple-file-manager",
         "super-simple-randr": "super-simple-randr",
         "super-simple-theme-enforcer": "super-simple-theme-enforcer",
         "wrapper-modules": "wrapper-modules"
@@ -193,6 +194,23 @@
         "owner": "MiPSR",
         "repo": "super-simple-defaults",
         "type": "github"
+      }
+    },
+    "super-simple-file-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796918399,
+        "narHash": "sha256-lfPeK64s1O+a0/YladSJFdalLZeuiMIc5Pg0VCt0C5Q=",
+        "type": "tarball",
+        "url": "https://github.com/MiPSR/super-simple-file-manager/archive/refs/heads/main.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/MiPSR/super-simple-file-manager/archive/refs/heads/main.tar.gz"
       }
     },
     "super-simple-randr": {
