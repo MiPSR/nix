@@ -1,5 +1,7 @@
 { inputs, ... }: {
   flake.nixosModules.feature-gui = { pkgs, ... }: {
+    hardware.bluetooth.enable = true;
+
     environment.systemPackages = with pkgs; [
       alsa-utils
       anomaly-hex

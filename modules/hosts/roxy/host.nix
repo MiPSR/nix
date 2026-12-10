@@ -16,7 +16,6 @@
         ];
       })
       self.nixosModules.feature-amdgpu
-      self.nixosModules.feature-laptop
       self.nixosModules.feature-osu-lazer
       self.nixosModules.feature-ssd
       self.nixosModules.feature-steam
