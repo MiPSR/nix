@@ -1,5 +1,7 @@
 { ... }: {
   flake.nixosModules.feature-komaro = { ... }: {
+    networking.networkmanager.wifi.powersave = false;
+
     networking.networkmanager.ensureProfiles = {
       environmentFiles = [ "/var/secrets/wifi-komaro.env" ];
 

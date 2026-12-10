@@ -1,5 +1,7 @@
 { ... }: {
   flake.nixosModules.feature-ume = { pkgs, ... }: {
+    networking.networkmanager.wifi.powersave = false;
+
     networking.networkmanager.ensureProfiles = {
       environmentFiles = [ "/var/secrets/wifi-ume.env" ];
 
