@@ -189,9 +189,6 @@
               rate = 20;
             };
 
-            customDNS.mapping."info.lan" = "192.168.18.101";
-            customDNS.mapping."illegal.lan" = "192.168.18.101";
-
             customDNS.mapping."mabbox.bytel.fr" = "192.168.1.254";
           };
         };
@@ -237,7 +234,6 @@
     networking.firewall.interfaces.bridge_18 = {
       allowedTCPPorts = [
         53
-        80
         443
         4000
         25565
