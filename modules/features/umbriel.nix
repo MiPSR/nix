@@ -105,6 +105,7 @@
       systemPackages = with pkgs; [
         alacritty
         bibata-cursors
+        (colloid-icon-theme.override { colorVariants = [ "teal" ]; })
         brightnessctl
         libnotify
         kdePackages.breeze
