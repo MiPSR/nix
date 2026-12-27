@@ -12,17 +12,13 @@
         };
         system.stateVersion = "26.05";
       }
-      ({ pkgs, ... }: {
-        environment.systemPackages = with pkgs; [
-          alcom
-        ];
-      })
       self.nixosModules.feature-amd-cpu
       self.nixosModules.feature-amdgpu
       self.nixosModules.feature-osu-lazer
       self.nixosModules.feature-ssd
       self.nixosModules.feature-steam
       self.nixosModules.feature-user-kzk
+      self.nixosModules.feature-vr
       self.nixosModules.host-roxy-hardware
       self.nixosModules.profile-pc
     ];

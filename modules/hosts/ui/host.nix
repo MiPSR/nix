@@ -8,7 +8,6 @@
       self.nixosModules.feature-amd-cpu
       self.nixosModules.feature-amdgpu
       self.nixosModules.feature-komaro
-      self.nixosModules.feature-retro
       self.nixosModules.feature-ssd
       self.nixosModules.feature-steam
       self.nixosModules.feature-vr

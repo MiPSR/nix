@@ -13,11 +13,6 @@
         enable = true;
         json = {
           application = [ pkgs.wayvr ];
-          encoder = {
-            codec = "h265";
-            encoder = "vaapi";
-          };
-          tcp-only = true;
         };
       };
       enable = true;
