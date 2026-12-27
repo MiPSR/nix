@@ -8,6 +8,7 @@
       hashedPasswordFile = "/dev/null";
       home = "/home/kzk";
       isSystemUser = true;
+      packages = [ pkgs.gh ];
       shell = pkgs.bashInteractive;
     };
   };
