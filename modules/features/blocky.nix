@@ -63,6 +63,24 @@
                 ''
                   *.twimg.com
                 ''
+                ''
+                  *.discord.com
+                ''
+                ''
+                  *.discord.gg
+                ''
+                ''
+                  *.discordapp.com
+                ''
+                ''
+                  *.discordapp.net
+                ''
+                ''
+                  *.discord.media
+                ''
+                ''
+                  *.discordstatus.com
+                ''
               ];
 
               clientGroupsBlock.default = [ "hagezi" ];
