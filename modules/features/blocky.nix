@@ -38,38 +38,42 @@
 
           settings = {
             blocking = {
-              allowlists.blocklistproject = [
+              allowlists.hagezi = [
                 ''
                   *.nhentai.net
                 ''
                 ''
                   *.saucenao.com
                 ''
+                ''
+                  *.yande.re
+                ''
+                ''
+                  *.gelbooru.com
+                ''
+                ''
+                  *.booru.allthefallen.moe
+                ''
+                ''
+                  *.x.com
+                ''
+                ''
+                  *.twitter.com
+                ''
+                ''
+                  *.twimg.com
+                ''
               ];
 
-              clientGroupsBlock.default = [ "blocklistproject" ];
+              clientGroupsBlock.default = [ "hagezi" ];
 
-              denylists.blocklistproject = [
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/abuse.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/adobe.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/ads.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/basic.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/crypto.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/drugs.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/fortnite.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/fraud.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/gambling.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/malware.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/phishing.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/piracy.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/porn.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/ransomware.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/redirect.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/scam.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/smart-tv.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/tiktok.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/tracking.txt"
-                "https://raw.githubusercontent.com/blocklistproject/Lists/main/vaping.txt"
+              denylists.hagezi = [
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/multi.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/nsfw.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/anti.piracy.txt"
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/social.txt"
               ];
 
               loading.refreshPeriod = "24h";
