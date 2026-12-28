@@ -105,6 +105,26 @@
         "type": "github"
       }
     },
+    "horizon": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798434471,
+        "narHash": "sha256-Vsi0pijff6fe1H8fhFJwtTFDAdamsEGtbzMW2huV8pM=",
+        "owner": "horizon-rust",
+        "repo": "horizon",
+        "rev": "b04150d6fc7331a2e368c60209b282cd17a40eff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "horizon-rust",
+        "repo": "horizon",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -275,6 +295,7 @@
       "inputs": {
         "chaotic": "chaotic",
         "flake-parts": "flake-parts",
+        "horizon": "horizon",
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs_2",

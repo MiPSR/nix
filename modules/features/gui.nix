@@ -11,6 +11,7 @@
       fooyin
       google-chrome
       helix
+      inputs.horizon.packages.x86_64-linux.horizon-launcher
       krita
       librewolf
       opencode
