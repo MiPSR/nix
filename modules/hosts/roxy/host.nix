@@ -2,6 +2,11 @@
   flake.nixosConfigurations.roxy = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       {
+        programs.fish.shellAliases = {
+          ai = "sudo -iu kzk";
+          homura = "ssh m@192.168.144.254";
+        };
+
         networking = {
           firewall.interfaces.enp4s0f4u1u4.allowedTCPPorts = [ 22 ];
           hostName = "roxy";

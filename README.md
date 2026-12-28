@@ -53,6 +53,7 @@ Defined for the **fish** shell.
 ### Laziness
 * `ai`: switches to the `kzk` user (roxy only).
 * `ff`: `fastfetch`.
+* `homura`: SSH into the homura server (roxy only).
 * `l`: list files.
 * `la`: list all files (`ls -a`).
 * `ll`: list files in long format (`ls -l`).
