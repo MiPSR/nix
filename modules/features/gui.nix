@@ -11,7 +11,14 @@
       fooyin
       google-chrome
       helix
-      inputs.horizon.packages.x86_64-linux.horizon-launcher
+      (pkgs.appimageTools.wrapType2 {
+        pname = "horizon-launcher";
+        version = "0.2.139";
+        src = pkgs.fetchurl {
+          url = "https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.139/horizon-launcher-linux-x86_64.AppImage";
+          hash = "sha256-U0FfK1UJ5Hd6L9e4hlLhNYMhONTVY50t96C04sFAA0M=";
+        };
+      })
       krita
       librewolf
       opencode
