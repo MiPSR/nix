@@ -27,7 +27,7 @@
       scrcpy
       signal-desktop
       stoat-desktop
-      (tetrio-desktop.override { withTetrioPlus = true; })
+      # (tetrio-desktop.override { withTetrioPlus = true; })
       thunderbird-esr
       wlr-randr
       inputs.super-simple-randr.packages.x86_64-linux.default
