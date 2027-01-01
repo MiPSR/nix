@@ -8,6 +8,7 @@
         };
 
         networking = {
+          firewall.allowedUDPPorts = [ 4445 ];
           firewall.interfaces.enp4s0f4u1u4.allowedTCPPorts = [ 22 ];
           hostName = "roxy";
           interfaces.enp4s0f4u1u4.wakeOnLan = {
