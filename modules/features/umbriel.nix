@@ -102,6 +102,10 @@
         };
 
         output = {
+          "InfoVision Optoelectronics (Kunshan) Co.,Ltd China 0x8C78 0x00000004" = {
+            mode = "1920x1080@60";
+            scale = 1.5;
+          };
           "Panasonic Industry Company Panasonic-TV 0x01010101" = {
             mode = "1920x1080@60";
             scale = 1.0;
